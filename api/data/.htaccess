@@ -1,0 +1,3 @@
+# Interdit l'accès web au dossier de données (Apache 2.4+ et ancien)
+Require all denied
+Deny from all
