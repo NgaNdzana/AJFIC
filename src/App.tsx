@@ -56,6 +56,14 @@ import img18 from '@/assets/images/img_018.jpeg'
 import img19 from '@/assets/images/img_019.jpeg'
 import img20 from '@/assets/images/img_020.jpeg'
 import img21 from '@/assets/images/UIS.jpeg'
+import team1 from '@/assets/images/team/ajfic1.PNG'
+import team2 from '@/assets/images/team/ajfic2.PNG'
+import team3 from '@/assets/images/team/ajfic3.PNG'
+import team4 from '@/assets/images/team/ajfic4.PNG'
+import team5 from '@/assets/images/team/ajfic5.PNG'
+import team6 from '@/assets/images/team/ajfic6.PNG'
+import team7 from '@/assets/images/team/ajfic7.PNG'
+import team8 from '@/assets/images/team/ajfic8.PNG'
 
 const GALLERY_IMAGES = [
   { src: img1, alt: 'Galerie AJFIC 1' },
@@ -991,15 +999,15 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
 // ── About Page ────────────────────────────────────────────────────────────
 
 const TEAM = [
-  { name: 'TCHOUANKA YOUMBI Emmanuel', role: 'Président Fondateur', bio: 'Président Fondateur de l\'AJFIC.' },
-  { name: 'Me ONANA NGA Théo-Loïc', role: 'Vice-Président Affaires Académiques', bio: 'Vice-Président chargé des affaires académiques et de la recherche.' },
-  { name: 'ESSENGUE NNENGUE RUPHINE', role: 'Vice-Présidente Partenariats', bio: 'Vice-Présidente chargée des partenariats et du réseau.' },
-  { name: 'OBATE BAYIHA Hanniel', role: 'Secrétaire Général', bio: 'Secrétaire Général de l\'AJFIC.' },
-  { name: 'NGUEUTCHOUA WENGUELALE Ivan Ralph', role: 'Secrétaire Adjoint', bio: 'Secrétaire adjoint de l\'AJFIC.' },
-  { name: 'FOUDA MARIE ANGE', role: 'Trésorière Générale', bio: 'Trésorière Générale de l\'AJFIC.' },
-  { name: 'SILLA CATHERINE La Grande', role: 'Trésorière Adjointe', bio: 'Trésorière Générale adjointe de l\'AJFIC.' },
-  { name: 'LEKABOTH MONY FERDINAND', role: 'Conseiller Technique n°1', bio: 'Conseiller Technique n°1.' },
-  { name: 'ESSONO NGA FREDERIC', role: 'Conseiller Technique n°2', bio: 'Conseiller Technique n°2.' },
+  { name: 'TCHOUANKA YOUMBI Emmanuel', role: 'Président Fondateur', bio: 'Président Fondateur de l\'AJFIC.', img: team1 },
+  { name: 'Me ONANA NGA Théo-Loïc', role: 'Vice-Président Affaires Académiques', bio: 'Vice-Président chargé des affaires académiques et de la recherche.', img: team2 },
+  { name: 'ESSENGUE NNENGUE RUPHINE', role: 'Vice-Présidente Partenariats', bio: 'Vice-Présidente chargée des partenariats et du réseau.', img: team3 },
+  { name: 'OBATE BAYIHA Hanniel', role: 'Secrétaire Général', bio: 'Secrétaire Général de l\'AJFIC.', img: team4 },
+  { name: 'NGUEUTCHOUA WENGUELALE Ivan Ralph', role: 'Secrétaire Adjoint', bio: 'Secrétaire adjoint de l\'AJFIC.', img: team5 },
+  { name: 'FOUDA MARIE ANGE', role: 'Trésorière Générale', bio: 'Trésorière Générale de l\'AJFIC.', img: team6 },
+  { name: 'SILLA CATHERINE La Grande', role: 'Trésorière Adjointe', bio: 'Trésorière Générale adjointe de l\'AJFIC.', img: team2 },
+  { name: 'LEKABOTH MONY FERDINAND', role: 'Conseiller Technique n°1', bio: 'Conseiller Technique n°1.', img: team8 },
+  { name: 'ESSONO NGA FREDERIC', role: 'Conseiller Technique n°2', bio: 'Conseiller Technique n°2.', img: team8 },
 ]
 
 function AboutPage({ darkMode }: { darkMode: boolean }) {
@@ -1126,24 +1134,113 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
         </div>
       </section>
 
-      {/* Team */}
+      {/* Team — Bureau Exécutif hiérarchique avec parallax */}
       <section ref={section4Ref} className={`parallax-section ${darkMode ? 'bg-[#1a1a2e] py-24 px-6' : 'bg-white py-24 px-6'} ${section4Visible ? 'visible' : ''}`}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <span className="text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-3 block">Gouvernance</span>
-            <h2 className={`font-display text-4xl font-bold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Bureau Exécutif</h2>
+            <h2 className={`font-display text-4xl font-bold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Bureau Exécutif</h2>
+            <p className={`text-sm max-w-xl mx-auto ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>
+              Une équipe engagée au service de la communauté juridique et fiscale camerounaise.
+            </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {TEAM.map((m, i) => (
-              <div key={m.name} className={`group rounded-2xl p-8 transition-colors duration-300 ${darkMode ? 'bg-[#16213e] hover:bg-[#0f3460]' : 'bg-[#F7F4EF] hover:bg-[#0D3B5E]'}`}>
-                <div className="w-14 h-14 rounded-full bg-[#E8705A]/20 flex items-center justify-center mb-5 group-hover:bg-[#E8705A]/30">
-                  <span className="font-display font-bold text-[#E8705A] text-xl">
-                    {m.name.split(' ').pop()![0]}
-                  </span>
+
+          {/* Rang 1 — Président */}
+          <div className="flex justify-center mb-12">
+            {TEAM.filter(m => m.role === 'Président Fondateur').map((m) => (
+              <div key={m.name} className={`group w-full max-w-sm rounded-2xl overflow-hidden shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
+                <div className="relative h-72 overflow-hidden">
+                  {m.img ? (
+                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  ) : (
+                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
+                      <span className="font-display font-bold text-[#E8705A] text-4xl">{m.name.split(' ').pop()![0]}</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">{m.role}</div>
+                    <h3 className="font-display font-bold text-white text-xl">{m.name}</h3>
+                  </div>
                 </div>
-                <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-2">{m.role}</div>
-                <h3 className={`font-display font-bold text-lg mb-3 transition-colors ${darkMode ? 'text-[#5DADE2] group-hover:text-white' : 'text-[#0D3B5E] group-hover:text-white'}`}>{m.name}</h3>
-                <p className="text-xs text-[#6B7280] group-hover:text-white/60 leading-relaxed transition-colors">{m.bio}</p>
+                <div className="p-6">
+                  <p className={`text-sm leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Rang 2 — Vice-Présidents */}
+          <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-12">
+            {TEAM.filter(m => m.role.includes('Vice-Président')).map((m, i) => (
+              <div key={m.name} className={`group rounded-2xl overflow-hidden shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`} style={{ animationDelay: `${i * 0.15}s` }}>
+                <div className="relative h-64 overflow-hidden">
+                  {m.img ? (
+                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  ) : (
+                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
+                      <span className="font-display font-bold text-[#E8705A] text-4xl">{m.name.split(' ').pop()![0]}</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">{m.role}</div>
+                    <h3 className="font-display font-bold text-white text-lg">{m.name}</h3>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <p className={`text-sm leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Rang 3 — Secrétaires & Trésorières */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {TEAM.filter(m => m.role.includes('Secrétaire') || m.role.includes('Trésorière')).map((m, i) => (
+              <div key={m.name} className={`group rounded-2xl overflow-hidden shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl ${i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`} style={{ animationDelay: `${i * 0.1}s` }}>
+                <div className="relative h-56 overflow-hidden">
+                  {m.img ? (
+                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  ) : (
+                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
+                      <span className="font-display font-bold text-[#E8705A] text-3xl">{m.name.split(' ').pop()![0]}</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <div className="text-[9px] font-semibold tracking-widest uppercase text-[#E8705A] mb-0.5">{m.role}</div>
+                    <h3 className="font-display font-bold text-white text-base leading-tight">{m.name}</h3>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className={`text-xs leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Rang 4 — Conseillers Techniques */}
+          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            {TEAM.filter(m => m.role.includes('Conseiller')).map((m, i) => (
+              <div key={m.name} className={`group rounded-2xl overflow-hidden shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl ${i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`} style={{ animationDelay: `${i * 0.15}s` }}>
+                <div className="relative h-56 overflow-hidden">
+                  {m.img ? (
+                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  ) : (
+                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
+                      <span className="font-display font-bold text-[#E8705A] text-3xl">{m.name.split(' ').pop()![0]}</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <div className="text-[9px] font-semibold tracking-widest uppercase text-[#E8705A] mb-0.5">{m.role}</div>
+                    <h3 className="font-display font-bold text-white text-base leading-tight">{m.name}</h3>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className={`text-xs leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -1158,40 +1255,58 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
             <h2 className={`font-display text-4xl font-bold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Commission Affaires Académiques et Recherche</h2>
           </div>
 
-          <div className={`rounded-2xl p-8 mb-8 ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
-            <h3 className={`font-display text-2xl font-bold mb-6 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Chef de la Commission</h3>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center">
-                <span className="font-display font-bold text-[#E8705A]">TL</span>
+          <div className={`rounded-2xl overflow-hidden shadow-lg ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
+            {/* Chef de Commission */}
+            <div className={`p-8 border-b ${darkMode ? 'border-[#0f3460]' : 'border-[#EDE9E2]'}`}>
+              <div className="flex flex-col md:flex-row md:items-center gap-6">
+                <div className="w-24 h-24 rounded-2xl overflow-hidden bg-[#E8705A]/10 flex-shrink-0">
+                  <img src={team2} alt="Me ONANA NGA Théo-Loïc" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-1">
+                  <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">Chef de la Commission</div>
+                  <h3 className={`font-display text-2xl font-bold mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Me ONANA NGA Théo-Loïc</h3>
+                  <p className="text-sm text-[#6B7280]">Vice-Président chargé des affaires académiques et de la recherche</p>
+                </div>
+                <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="font-display font-bold text-[#E8705A] text-lg">📚</span>
+                </div>
               </div>
-              <div>
-                <div className={`font-semibold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Me ONANA NGA Théo-Loïc</div>
-                <div className="text-xs text-[#9CA3AF]">Vice-Président chargé des affaires académiques et de la recherche</div>
+            </div>
+
+            {/* Sous-directions */}
+            <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EDE9E2]">
+              <div className="p-6 animate-slide-in-left" style={{ animationDelay: '0.1s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/15 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-lg">🎓</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Direction chargée de la formation et des ateliers</h4>
+                <ul className="space-y-2 text-sm text-[#6B7280]">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#E8705A] rounded-full" />NOUIND Manuella Sariette</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#E8705A] rounded-full" />ELIANE Olivier Francheska</li>
+                </ul>
               </div>
-            </div>
 
-            <div className="border-t border-[#EDE9E2] pt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Direction chargée de la formation et des ateliers</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• NOUIND Manuella Sariette</li>
-                <li>• ELIANE Olivier Francheska</li>
-              </ul>
-            </div>
+              <div className="p-6 animate-slide-in-left" style={{ animationDelay: '0.2s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/15 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-lg">📖</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Direction chargée des études et publications</h4>
+                <ul className="space-y-2 text-sm text-[#6B7280]">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#E8705A] rounded-full" />BINAM Rosiane Serena</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#E8705A] rounded-full" />OLAMA MINDJIMBA Audrey</li>
+                </ul>
+              </div>
 
-            <div className="border-t border-[#EDE9E2] pt-6 mt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Direction chargée des études et publications</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• BINAM Rosiane Serena</li>
-                <li>• OLAMA MINDJIMBA Audrey</li>
-              </ul>
-            </div>
-
-            <div className="border-t border-[#EDE9E2] pt-6 mt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Chargés d'études assistant</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• N°1 : MEKA FOTIÉ Davina</li>
-                <li>• N°2 : KAMGNE WAFO Ivana</li>
-              </ul>
+              <div className="p-6 animate-slide-in-left" style={{ animationDelay: '0.3s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/15 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-lg">📝</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Chargés d'études assistant</h4>
+                <ul className="space-y-2 text-sm text-[#6B7280]">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#E8705A] rounded-full" />MEKA FOTIÉ Davina</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#E8705A] rounded-full" />KAMGNE WAFO Ivana</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -1201,47 +1316,61 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
       <section ref={section6Ref} className={`parallax-section ${darkMode ? 'bg-[#1a1a2e] py-24 px-6' : 'bg-white py-24 px-6'} ${section6Visible ? 'visible' : ''}`}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
+            <span className="text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-3 block">Commissions</span>
             <h2 className={`font-display text-4xl font-bold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Commission Partenariats et Réseau</h2>
           </div>
 
-          <div className={`rounded-2xl p-8 ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
-            <h3 className={`font-display text-2xl font-bold mb-6 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Chef de la Commission</h3>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center">
-                <span className="font-display font-bold text-[#E8705A]">ER</span>
+          <div className={`rounded-2xl overflow-hidden shadow-lg ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
+            {/* Chef de Commission */}
+            <div className={`p-8 border-b ${darkMode ? 'border-[#0f3460]' : 'border-[#EDE9E2]'}`}>
+              <div className="flex flex-col md:flex-row md:items-center gap-6">
+                <div className="w-24 h-24 rounded-2xl overflow-hidden bg-[#E8705A]/10 flex-shrink-0">
+                  <img src={team3} alt="ESSENGUE NNENGUE Ruphine" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-1">
+                  <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">Chef de la Commission</div>
+                  <h3 className={`font-display text-2xl font-bold mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>ESSENGUE NNENGUE Ruphine Hervé</h3>
+                  <p className="text-sm text-[#6B7280]">Vice-Présidente chargée des partenariats et du réseau</p>
+                </div>
+                <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="font-display font-bold text-[#E8705A] text-lg">🤝</span>
+                </div>
               </div>
-              <div>
-                <div className={`font-semibold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>ESSENGUE NNENGUE Ruphine Hervé</div>
-                <div className="text-xs text-[#9CA3AF]">Vice-Présidente chargée des partenariats et du réseau</div>
+            </div>
+
+            {/* Sous-directions */}
+            <div className="grid sm:grid-cols-2 gap-6 p-6">
+              <div className="rounded-xl p-5 animate-slide-in-left bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.1s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
+                  <span className="text-lg">🌍</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé des partenariats et de la coopération</h4>
+                <p className="text-sm text-[#6B7280]">Me METANG DUENANG Josemaria</p>
               </div>
-            </div>
 
-            <div className="border-t border-[#EDE9E2] pt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé des partenariats et de la coopération</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• Me METANG DUENANG Josemaria</li>
-              </ul>
-            </div>
+              <div className="rounded-xl p-5 animate-slide-in-right bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.2s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
+                  <span className="text-lg">💼</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé de l'insertion professionnelle et du Mentorat</h4>
+                <p className="text-sm text-[#6B7280]">ANDOMO ANDOMO Dominique Michèle-elie</p>
+              </div>
 
-            <div className="border-t border-[#EDE9E2] pt-6 mt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé de l'insertion professionnelle et du Mentorat</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• ANDOMO ANDOMO Dominique Michèle-elie</li>
-              </ul>
-            </div>
+              <div className="rounded-xl p-5 animate-slide-in-left bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.3s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
+                  <span className="text-lg">👥</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé du réseau des membres anciens et membres d'honneur</h4>
+                <p className="text-sm text-[#6B7280]">Me Larissa JOGO</p>
+              </div>
 
-            <div className="border-t border-[#EDE9E2] pt-6 mt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé du réseau des membres anciens membres et membres d'honneur</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• Me Larissa JOGO</li>
-              </ul>
-            </div>
-
-            <div className="border-t border-[#EDE9E2] pt-6 mt-6">
-              <h4 className={`font-semibold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Assistant à la prospection et au suivi administratif</h4>
-              <ul className="space-y-2 text-sm text-[#4B5563]">
-                <li>• Brenda FONDJO</li>
-              </ul>
+              <div className="rounded-xl p-5 animate-slide-in-right bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.4s' }}>
+                <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
+                  <span className="text-lg">📋</span>
+                </div>
+                <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Assistant à la prospection et au suivi administratif</h4>
+                <p className="text-sm text-[#6B7280]">Brenda FONDJO</p>
+              </div>
             </div>
           </div>
         </div>
