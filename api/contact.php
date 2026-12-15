@@ -19,10 +19,10 @@ save_record('contact.jsonl', [
 ]);
 
 @mail(
-    'contact@ajfic.cm',
+    'contact@ajfic.org',
     '[Site] Contact — ' . ($sujet ?: 'Sans sujet'),
     "Nom: $nom\nEmail: $email\n\n$message",
-    "From: no-reply@ajfic.cm\r\nReply-To: $email"
+    "From: no-reply@ajfic.org\r\nReply-To: $email"
 );
 
 respond(true);

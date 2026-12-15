@@ -18,7 +18,7 @@ compatible PHP 7.4+ (OVH, Hostinger, cPanel, VPS Apache/Nginx + PHP-FPM).
 - Chaque soumission est ajoutée en JSON Lines dans `api/data/*.jsonl`
 - Les fichiers uploadés sont stockés dans `api/data/uploads/`
 - `api/data/.htaccess` bloque l'accès web direct aux données (Apache)
-- Un email de notification est envoyé à `contact@ajfic.cm` (via `mail()`)
+- Un email de notification est envoyé à `contact@ajfic.org` (via `mail()`)
 
 ## Déploiement
 

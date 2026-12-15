@@ -19,10 +19,10 @@ save_record('devis.jsonl', [
 ]);
 
 @mail(
-    'contact@ajfic.cm',
+    'contact@ajfic.org',
     '[Site] Demande de devis — Pack ' . $pack,
     "Pack: $pack\nPrix: $price\nContact: $nom <$email>",
-    "From: no-reply@ajfic.cm"
+    "From: no-reply@ajfic.org"
 );
 
 respond(true);

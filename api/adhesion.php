@@ -39,10 +39,10 @@ $data['files'] = $savedFiles;
 save_record('adhesion.jsonl', $data);
 
 @mail(
-    'contact@ajfic.cm',
+    'contact@ajfic.org',
     '[Site] Nouvelle demande d\'adhésion — ' . $data['nom'] . ' ' . $data['prenom'],
     "Profil: {$data['profil']}\nEmail: {$data['email']}\nTéléphone: {$data['phone']}\nVille: {$data['ville']}\nPaiement: {$data['paymentMethod']} ({$data['phonePayment']})\nFichiers: " . implode(', ', $savedFiles),
-    "From: no-reply@ajfic.cm"
+    "From: no-reply@ajfic.org"
 );
 
 respond(true);

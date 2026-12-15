@@ -64,6 +64,11 @@ import team5 from '@/assets/images/team/ajfic5.PNG'
 import team6 from '@/assets/images/team/ajfic6.PNG'
 import team7 from '@/assets/images/team/ajfic7.PNG'
 import team8 from '@/assets/images/team/ajfic8.PNG'
+import team9 from '@/assets/images/team/ajfic9.jpeg'
+import team10 from '@/assets/images/team/ajfic10.jpeg'
+import user from '@/assets/images/team/user.jfif'
+import team11 from '@/assets/images/team/ajfic11.jpeg'
+import team12 from '@/assets/images/team/ajfic12.jpeg'
 
 const GALLERY_IMAGES = [
   { src: img1, alt: 'Galerie AJFIC 1' },
@@ -201,15 +206,18 @@ function Footer({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode: b
           <p className="text-sm leading-relaxed max-w-sm text-white/50">
             L'Association des Jeunes Juristes et Fiscalistes du Cameroun — une communauté d'excellence au service du droit et de la fiscalité.
           </p>
-          <div className="flex gap-5 mt-6">
-            {['LinkedIn', 'Facebook', 'WhatsApp'].map(s => (
-              <a key={s} href="#" className="text-xs text-[#E8705A] hover:text-[#f08878] transition-colors font-semibold tracking-wide">
-                {s}
+          <div className="flex flex-wrap gap-x-5 gap-y-2 mt-6">
+            {[
+              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a' },
+              { label: 'Facebook', href: 'https://www.facebook.com/share/18vfB5r5bb/' },
+              { label: 'Instagram', href: 'https://www.instagram.com/associationjuristesfiscalistes' },
+              { label: 'TikTok', href: 'https://www.tiktok.com/@association_jjefdc' },
+            ].map(s => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
+                className="text-xs text-[#E8705A] hover:text-[#f08878] transition-colors font-semibold tracking-wide">
+                {s.label}
               </a>
             ))}
-            <a href="#" className="text-xs text-[#E8705A] hover:text-[#f08878] transition-colors font-semibold tracking-wide">
-              TikTok (@AJFIC)
-            </a>
           </div>
         </div>
 
@@ -234,8 +242,8 @@ function Footer({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode: b
           <ul className="space-y-3 text-sm">
             <li>Yaoundé, Cameroun</li>
             <li>
-              <a href="mailto:contact@ajfic.cm" className="hover:text-white transition-colors">
-                contact@ajfic.cm
+              <a href="mailto:contact@ajfic.org" className="hover:text-white transition-colors">
+                contact@ajfic.org
               </a>
             </li>
             <li>+237 69750 3177/177/65009386</li>
@@ -998,17 +1006,54 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
 
 // ── About Page ────────────────────────────────────────────────────────────
 
-const TEAM = [
-  { name: 'TCHOUANKA YOUMBI Emmanuel', role: 'Président Fondateur', bio: 'Président Fondateur de l\'AJFIC.', img: team1 },
-  { name: 'Me ONANA NGA Théo-Loïc', role: 'Vice-Président Affaires Académiques', bio: 'Vice-Président chargé des affaires académiques et de la recherche.', img: team2 },
-  { name: 'ESSENGUE NNENGUE RUPHINE', role: 'Vice-Présidente Partenariats', bio: 'Vice-Présidente chargée des partenariats et du réseau.', img: team3 },
-  { name: 'OBATE BAYIHA Hanniel', role: 'Secrétaire Général', bio: 'Secrétaire Général de l\'AJFIC.', img: team4 },
-  { name: 'NGUEUTCHOUA WENGUELALE Ivan Ralph', role: 'Secrétaire Adjoint', bio: 'Secrétaire adjoint de l\'AJFIC.', img: team5 },
-  { name: 'FOUDA MARIE ANGE', role: 'Trésorière Générale', bio: 'Trésorière Générale de l\'AJFIC.', img: team6 },
+type TeamMember = { name: string; role: string; bio: string; img?: string; partner?: boolean }
+
+const TEAM: TeamMember[] = [
+  { name: 'TCHOUANKA YOUMBI Emmanuel', role: 'Président Fondateur', bio: 'Président Fondateur de l\'AJFIC.', img: team10 },
+  { name: 'Me ONANA NGA Théo-Loïc', role: 'Vice-Président Affaires Académiques', bio: 'Vice-Président chargé des affaires académiques et de la recherche.', img: team7 },
+  { name: 'ESSENGUE NNENGUE Ruphine', role: 'Vice-Présidente Partenariats', bio: 'Vice-Présidente chargée des partenariats et du réseau.', img: team12 },
+  { name: 'OBATE BAYIHA Hanniel', role: 'Secrétaire Général', bio: 'Secrétaire Général de l\'AJFIC.', img: team6 },
+  { name: 'NGUEUTCHOUA WENGUELALE Ivan Ralph', role: 'Secrétaire Adjoint', bio: 'Secrétaire adjoint de l\'AJFIC.', img: team9 },
+  { name: 'FOUDA Marie Ange', role: 'Trésorière Générale', bio: 'Trésorière Générale de l\'AJFIC.', img: team11 },
   { name: 'SILLA CATHERINE La Grande', role: 'Trésorière Adjointe', bio: 'Trésorière Générale adjointe de l\'AJFIC.', img: team2 },
-  { name: 'LEKABOTH MONY FERDINAND', role: 'Conseiller Technique n°1', bio: 'Conseiller Technique n°1.', img: team8 },
-  { name: 'ESSONO NGA FREDERIC', role: 'Conseiller Technique n°2', bio: 'Conseiller Technique n°2.', img: team8 },
+  { name: 'OLAMA MINDJIMBA Marie Audrey', role: 'Directrice en charge des publications', bio: 'Directrice en charge des publications', img: team3 },
+  { name: 'KAMGNE WAFO Ivana', role: 'Chargé d\'études assistant au sein de la commission en charge des affaires académiques', bio: 'Chargé d\'études assistant au sein de la commission en charge des affaires académiques', img: team5 },
+  //{ name: 'LEKABOTH MONY Ferdinand', role: 'Conseiller Technique n°1', bio: 'Conseiller Technique n°1.', img: team1 },
+  { name: 'ATANGANA Hélène Marie Elfried', role: 'Responsable communication', bio: 'Responsable communication', img: team1 },
+  { name: 'ESSONO NGA Frédéric', role: 'Conseiller Technique n°2', bio: 'Conseiller Technique n°2.', img: team8 },
+  { name: 'LEKABOTH MONY FERDINAND', role: 'Conseiller Technique n°1', bio: 'Conseiller Technique n°1.', img: user },
+  { name: 'CHEDJOU Daniel', role: 'CEO De IUSPRIVE', bio: 'CEO De IUSPRIVE', img: team4, partner: true }
 ]
+
+function TeamCard({ m, darkMode, variant = 'default' }: {
+  m: { name: string; role: string; bio: string; img?: string }
+  darkMode: boolean
+  variant?: 'hero' | 'default' | 'compact'
+}) {
+  const isHero = variant === 'hero'
+  const isCompact = variant === 'compact'
+  return (
+    <div className={`group rounded-2xl overflow-hidden shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
+      <div className={`relative overflow-hidden ${isHero ? 'h-72 sm:h-80' : isCompact ? 'h-48 sm:h-52' : 'h-56 sm:h-64'}`}>
+        {m.img ? (
+          <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+        ) : (
+          <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
+            <span className={`font-display font-bold text-[#E8705A] ${isHero ? 'text-5xl' : isCompact ? 'text-3xl' : 'text-4xl'}`}>{m.name.split(' ').pop()![0]}</span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <div className="absolute bottom-3 left-3 right-3">
+          <div className={`font-semibold tracking-widest uppercase text-[#E8705A] mb-0.5 ${isHero ? 'text-[10px]' : 'text-[9px]'}`}>{m.role}</div>
+          <h3 className={`font-display font-bold text-white leading-tight ${isHero ? 'text-xl sm:text-2xl' : isCompact ? 'text-sm' : 'text-base sm:text-lg'}`}>{m.name}</h3>
+        </div>
+      </div>
+      <div className={isHero ? 'p-6' : isCompact ? 'p-3' : 'p-4 sm:p-5'}>
+        <p className={`leading-relaxed ${isCompact ? 'text-[11px] line-clamp-2' : 'text-xs sm:text-sm'} ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
+      </div>
+    </div>
+  )
+}
 
 function AboutPage({ darkMode }: { darkMode: boolean }) {
   const [section1Ref, section1Visible] = useScrollAnimation()
@@ -1019,6 +1064,12 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
   const [section6Ref, section6Visible] = useScrollAnimation()
   const [section7Ref, section7Visible] = useScrollAnimation()
   const [section8Ref, section8Visible] = useScrollAnimation()
+
+  const bureauRoleKeys = ['Président Fondateur', 'Vice-Président', 'Secrétaire', 'Trésorière', 'Conseiller']
+  const isBureauRole = (role: string) => bureauRoleKeys.some(k => role.includes(k))
+  const bureauCore = TEAM.filter(m => !m.partner && isBureauRole(m.role))
+  const bureauOther = TEAM.filter(m => !m.partner && !isBureauRole(m.role))
+  const partners = TEAM.filter(m => m.partner)
 
   return (
     <main>
@@ -1146,104 +1197,68 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
           </div>
 
           {/* Rang 1 — Président */}
-          <div className="flex justify-center mb-12">
-            {TEAM.filter(m => m.role === 'Président Fondateur').map((m) => (
-              <div key={m.name} className={`group w-full max-w-sm rounded-2xl overflow-hidden shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
-                <div className="relative h-72 overflow-hidden">
-                  {m.img ? (
-                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  ) : (
-                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
-                      <span className="font-display font-bold text-[#E8705A] text-4xl">{m.name.split(' ').pop()![0]}</span>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">{m.role}</div>
-                    <h3 className="font-display font-bold text-white text-xl">{m.name}</h3>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className={`text-sm leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
-                </div>
-              </div>
-            ))}
+          <div className="flex justify-center mb-12 sm:mb-16">
+            <div className="w-full max-w-sm">
+              {bureauCore.filter(m => m.role === 'Président Fondateur').map((m) => (
+                <TeamCard key={m.name} m={m} darkMode={darkMode} variant="hero" />
+              ))}
+            </div>
           </div>
 
           {/* Rang 2 — Vice-Présidents */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-12">
-            {TEAM.filter(m => m.role.includes('Vice-Président')).map((m, i) => (
-              <div key={m.name} className={`group rounded-2xl overflow-hidden shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`} style={{ animationDelay: `${i * 0.15}s` }}>
-                <div className="relative h-64 overflow-hidden">
-                  {m.img ? (
-                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  ) : (
-                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
-                      <span className="font-display font-bold text-[#E8705A] text-4xl">{m.name.split(' ').pop()![0]}</span>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">{m.role}</div>
-                    <h3 className="font-display font-bold text-white text-lg">{m.name}</h3>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <p className={`text-sm leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
-                </div>
+          <div className="grid sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto mb-12 sm:mb-16">
+            {bureauCore.filter(m => m.role.includes('Vice-Président')).map((m, i) => (
+              <div key={m.name} className={i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} style={{ animationDelay: `${i * 0.15}s` }}>
+                <TeamCard m={m} darkMode={darkMode} />
               </div>
             ))}
           </div>
 
           {/* Rang 3 — Secrétaires & Trésorières */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {TEAM.filter(m => m.role.includes('Secrétaire') || m.role.includes('Trésorière')).map((m, i) => (
-              <div key={m.name} className={`group rounded-2xl overflow-hidden shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl ${i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`} style={{ animationDelay: `${i * 0.1}s` }}>
-                <div className="relative h-56 overflow-hidden">
-                  {m.img ? (
-                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  ) : (
-                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
-                      <span className="font-display font-bold text-[#E8705A] text-3xl">{m.name.split(' ').pop()![0]}</span>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <div className="text-[9px] font-semibold tracking-widest uppercase text-[#E8705A] mb-0.5">{m.role}</div>
-                    <h3 className="font-display font-bold text-white text-base leading-tight">{m.name}</h3>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className={`text-xs leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-12 sm:mb-16">
+            {bureauCore.filter(m => m.role.includes('Secrétaire') || m.role.includes('Trésorière')).map((m, i) => (
+              <div key={m.name} className={i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} style={{ animationDelay: `${i * 0.1}s` }}>
+                <TeamCard m={m} darkMode={darkMode} />
               </div>
             ))}
           </div>
 
           {/* Rang 4 — Conseillers Techniques */}
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {TEAM.filter(m => m.role.includes('Conseiller')).map((m, i) => (
-              <div key={m.name} className={`group rounded-2xl overflow-hidden shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl ${i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`} style={{ animationDelay: `${i * 0.15}s` }}>
-                <div className="relative h-56 overflow-hidden">
-                  {m.img ? (
-                    <img src={m.img} alt={m.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  ) : (
-                    <div className="w-full h-full bg-[#E8705A]/10 flex items-center justify-center">
-                      <span className="font-display font-bold text-[#E8705A] text-3xl">{m.name.split(' ').pop()![0]}</span>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <div className="text-[9px] font-semibold tracking-widest uppercase text-[#E8705A] mb-0.5">{m.role}</div>
-                    <h3 className="font-display font-bold text-white text-base leading-tight">{m.name}</h3>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className={`text-xs leading-relaxed ${darkMode ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}`}>{m.bio}</p>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-3xl mx-auto mb-12 sm:mb-16">
+            {bureauCore.filter(m => m.role.includes('Conseiller')).map((m, i) => (
+              <div key={m.name} className={i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} style={{ animationDelay: `${i * 0.15}s` }}>
+                <TeamCard m={m} darkMode={darkMode} />
               </div>
             ))}
           </div>
+
+          {/* Rang 5 — Autres membres du bureau */}
+          {bureauOther.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto mb-14 sm:mb-20">
+              {bureauOther.map((m, i) => (
+                <div key={m.name} className={i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} style={{ animationDelay: `${i * 0.1}s` }}>
+                  <TeamCard m={m} darkMode={darkMode} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Collaborateurs & partenaires */}
+          {partners.length > 0 && (
+            <div>
+              <div className="text-center mb-10">
+                <span className="text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-3 block">Équipe élargie</span>
+                <h3 className={`font-display text-2xl sm:text-3xl font-bold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Collaborateurs & partenaires</h3>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 max-w-3xl mx-auto">
+                {partners.map((m, i) => (
+                  <div key={m.name} className={i % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'} style={{ animationDelay: `${i * 0.1}s` }}>
+                    <TeamCard m={m} darkMode={darkMode} variant="compact" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1260,7 +1275,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
             <div className={`p-8 border-b ${darkMode ? 'border-[#0f3460]' : 'border-[#EDE9E2]'}`}>
               <div className="flex flex-col md:flex-row md:items-center gap-6">
                 <div className="w-24 h-24 rounded-2xl overflow-hidden bg-[#E8705A]/10 flex-shrink-0">
-                  <img src={team2} alt="Me ONANA NGA Théo-Loïc" className="w-full h-full object-cover" />
+                  <img src={team7} alt="Me ONANA NGA Théo-Loïc" className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1">
                   <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">Chef de la Commission</div>
@@ -1325,7 +1340,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
             <div className={`p-8 border-b ${darkMode ? 'border-[#0f3460]' : 'border-[#EDE9E2]'}`}>
               <div className="flex flex-col md:flex-row md:items-center gap-6">
                 <div className="w-24 h-24 rounded-2xl overflow-hidden bg-[#E8705A]/10 flex-shrink-0">
-                  <img src={team3} alt="ESSENGUE NNENGUE Ruphine" className="w-full h-full object-cover" />
+                  <img src={team12} alt="ESSENGUE NNENGUE Ruphine" className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1">
                   <div className="text-[10px] font-semibold tracking-widest uppercase text-[#E8705A] mb-1">Chef de la Commission</div>
@@ -2281,7 +2296,7 @@ function SponsoringPage({ darkMode }: { darkMode: boolean }) {
               Contacter via WhatsApp
             </a>
             <a
-              href="mailto:contact@ajfic.cm?subject=Demande de partenariat personnalisé"
+              href="mailto:contact@ajfic.org?subject=Demande de partenariat personnalisé"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#E8705A] text-white font-bold rounded-full hover:bg-[#C85A45] transition-colors text-sm tracking-wide active:scale-95"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -2345,11 +2360,12 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
               <div className="space-y-5">
                 {[
                   { icon: '📍', label: 'Siège social', value: 'Yaoundé, Cameroun' },
-                  { icon: '✉️', label: 'Email général', value: 'contact@ajfic.cm' },
-                  { icon: '🎓', label: 'Secrétariat Général', value: 'secretariat@ajfic.cm' },
+                  { icon: '✉️', label: 'Email général', value: 'contact@ajfic.org' },
+                  { icon: '🎓', label: 'Secrétariat Général', value: 'secretariat@ajfic.org' },
                   { icon: '📞', label: 'Téléphone', value: '+237 69750 3177/177/65009386' },
                   { icon: '💬', label: 'WhatsApp officiel', value: '+237 69750 3177' },
-                  { icon: '🎵', label: 'TikTok', value: 'Ajowe Eiktok' },
+                  { icon: '🎵', label: 'TikTok', value: '@association_jjefdc' },
+                  { icon: '📸', label: 'Instagram', value: '@associationjuristesfiscalistes' },
                 ].map(c => (
                   <div key={c.label} className="flex gap-4">
                     <span className="text-xl shrink-0 mt-0.5">{c.icon}</span>
@@ -2366,14 +2382,17 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
               <h3 className={`font-display text-xl font-bold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Réseaux sociaux</h3>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { name: 'LinkedIn', color: '#0A66C2' },
-                  { name: 'Facebook', color: '#1877F2' },
-                  { name: 'WhatsApp', color: '#25D366' },
-                  { name: 'TikTok', color: '#000000' },
+                  { name: 'LinkedIn', color: '#0A66C2', href: 'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a' },
+                  { name: 'Facebook', color: '#1877F2', href: 'https://www.facebook.com/share/18vfB5r5bb/' },
+                  { name: 'Instagram', color: '#E1306C', href: 'https://www.instagram.com/associationjuristesfiscalistes' },
+                  { name: 'TikTok', color: '#000000', href: 'https://www.tiktok.com/@association_jjefdc' },
+                  { name: 'WhatsApp', color: '#25D366', href: 'https://wa.me/237697503177' },
                 ].map(s => (
                   <a
                     key={s.name}
-                    href="#"
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="px-4 py-2 rounded-full text-white text-xs font-semibold hover:opacity-90 transition-opacity"
                     style={{ backgroundColor: s.color }}
                   >
@@ -2381,7 +2400,6 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
                   </a>
                 ))}
               </div>
-              <p className="text-xs text-[#9CA3AF] mt-2">TikTok : @Ajowe Eiktok</p>
             </div>
 
             <div>
