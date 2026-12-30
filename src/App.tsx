@@ -2,6 +2,54 @@ import { useState, useCallback, useRef, useEffect, type CSSProperties } from 're
 import ajficLogo from '@/imports/ajfic-logo.png'
 import { initAjficDynamic } from '@/dynamic'
 import { Icon, type IconName } from '@/icons'
+import { SEO_PAGES, SITE_URL, type SeoPage } from '@/seo'
+
+// Met à jour (ou crée) une balise <meta> dans le <head>
+function setMeta(selector: string, attrs: Record<string, string>) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector)
+  if (!el) {
+    el = document.createElement('meta')
+    Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v))
+    document.head.appendChild(el)
+  } else {
+    Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v))
+  }
+}
+
+// Synchronise titre, description, canonical et Open Graph avec la page active
+function useSeo(page: Page) {
+  useEffect(() => {
+    const meta = SEO_PAGES[page as SeoPage]
+    if (!meta) return
+
+    const previousTitle = document.title
+    const previousDescription = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content
+
+    document.title = meta.title
+    setMeta('meta[name="description"]', { name: 'description', content: meta.description })
+    setMeta('meta[name="robots"]', { name: 'robots', content: 'index, follow' })
+    setMeta('meta[property="og:title"]', { property: 'og:title', content: meta.title })
+    setMeta('meta[property="og:description"]', { property: 'og:description', content: meta.description })
+    setMeta('meta[property="og:url"]', { property: 'og:url', content: `${SITE_URL}${meta.path}` })
+    setMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' })
+    setMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = `${SITE_URL}${meta.path}`
+
+    return () => {
+      document.title = previousTitle
+      if (previousDescription !== undefined) {
+        setMeta('meta[name="description"]', { name: 'description', content: previousDescription })
+      }
+    }
+  }, [page])
+}
 
 // Hook pour l'effet parallax et l'apparition des éléments
 function useScrollAnimation() {
@@ -92,7 +140,6 @@ function NavBar({ page, setPage, darkMode, setDarkMode }: { page: Page; setPage:
 
   return (
     <header className={`site-header sticky top-0 z-50 shadow-xl ${darkMode ? 'bg-[#1a1a2e]' : 'bg-[#0D3B5E]'}`}>
-      <meta name="google-site-verification" content="p1fXQA4jMOddhmHGFN0FMUswYA3SypNP-4T8tApgLUI" />
       <div className="max-w-7xl mx-auto px-6 h-[68px] flex items-center justify-between">
         <button onClick={() => go('home')} className="flex items-center gap-3 shrink-0">
           <img src={ajficLogo} alt="AJFIC" className="h-10 w-auto" />
@@ -2359,6 +2406,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
   }, [darkMode])
+
+  // Référencement : métadonnées propres à chaque page
+  useSeo(page)
 
   // Réinitialise les effets dynamiques à chaque changement de page
   useEffect(() => {

@@ -65,9 +65,44 @@ type FigmaSiteConfiguration = {
     bodyStart?: string
     bodyEnd?: string
   }
+  sitemap?: string
   accessibility?: {
     addBypassLinks?: boolean
   }
+}
+
+const ORGANIZATION_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Association des Jeunes Juristes et Fiscalistes du Cameroun',
+  alternateName: 'AJFIC',
+  legalName: 'Association des Jeunes Juristes et Fiscalistes du Cameroun',
+  url: 'https://www.ajfic.org',
+  logo: 'https://www.ajfic.org/ajfic-logo.png',
+  description:
+    "L'AJFIC est l'Association des Jeunes Juristes et Fiscalistes du Cameroun : elle fédère les jeunes juristes et fiscalistes à Yaoundé autour de formations, publications scientifiques, événements et insertion professionnelle dans les domaines du droit et de la fiscalité.",
+  email: 'contact@ajfic.org',
+  telephone: '+237697503177',
+  foundingDate: '2026',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    email: 'contact@ajfic.org',
+    telephone: '+237697503177',
+    availableLanguage: ['French'],
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Yaoundé',
+    addressRegion: 'Centre',
+    addressCountry: 'CM',
+  },
+  sameAs: [
+    'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a',
+    'https://www.facebook.com/share/18vfB5r5bb/',
+    'https://www.instagram.com/associationjuristesfiscalistes',
+    'https://www.tiktok.com/@association_jjefdc',
+  ],
 }
 
 /** Applies /.figma/make/site.json to the generated document shell. */
@@ -82,8 +117,18 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
+  function buildRobotsTxt(sitemap: string | undefined): string {
+    const base = 'User-agent: *\nAllow: /\n'
+    return sitemap ? `${base}\nSitemap: ${sitemap}\n` : base
+  }
+
+  function normalizeSiteUrl(url: string): string {
+    return url.replace(/\/+$/, '')
+  }
+
   const title = config.title ?? "AJFIC"
   const description = config.description ?? ''
+  const siteUrl = normalizeSiteUrl(config.sitemap ? new URL(config.sitemap).origin : 'https://www.ajfic.org')
   const favicon = config.icons?.icon ?? ''
   const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'
@@ -92,7 +137,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const headEnd = config.customScripts?.headEnd ?? ''
   const bodyStart = config.customScripts?.bodyStart ?? ''
   const bodyEnd = config.customScripts?.bodyEnd ?? ''
-  const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''
+  const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : buildRobotsTxt(config.sitemap)
 
   return {
     name: 'figma-site-configuration',
@@ -101,6 +146,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         if (!robotsTxt || req.url?.split('?')[0] !== '/robots.txt') return next()
 
         res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        res.setHeader('Cache-Control', 'no-store')
         res.end(robotsTxt)
       })
     },
@@ -141,12 +187,26 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
           tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description }, injectTo: 'head' })
         }
         if (socialImage) {
+          const absoluteImage = socialImage.startsWith('http') ? socialImage : `${siteUrl}${socialImage}`
           tags.push(
-            { tag: 'meta', attrs: { property: 'og:image', content: socialImage }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:image', content: absoluteImage }, injectTo: 'head' },
             { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
-            { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:image', content: absoluteImage }, injectTo: 'head' },
           )
         }
+
+        // Balises SEO communes à toutes les pages (présentes dans le HTML, sans JavaScript)
+        tags.push(
+          { tag: 'link', attrs: { rel: 'canonical', href: `${siteUrl}/` }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:url', content: `${siteUrl}/` }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:type', content: 'website' }, injectTo: 'head' },
+          {
+            tag: 'script',
+            attrs: { type: 'application/ld+json' },
+            children: JSON.stringify(ORGANIZATION_JSON_LD),
+            injectTo: 'head',
+          },
+        )
 
         if (googleAnalyticsId) {
           tags.push(

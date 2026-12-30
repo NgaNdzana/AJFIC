@@ -1,13 +1,23 @@
 {
-  "description": "Connects legal and fiscal professionals in Cameroon by providing news, resources, event updates, and streamlined membership registration with secure document upload and payment.",
+  "title": "AJFIC – Association des Jeunes Juristes et Fiscalistes du Cameroun",
+  "description": "Découvrez l'AJFIC, l'Association des Jeunes Juristes et Fiscalistes du Cameroun : missions, activités, publications scientifiques, adhésion et partenariat à Yaoundé.",
+  "language": "fr",
+  "robots": {
+    "index": true
+  },
+  "sitemap": "https://www.ajfic.org/sitemap.xml",
+  "openGraph": {
+    "image": "/favicon.png"
+  },
   "icons": {
     "icon": "/favicon.png"
-  },
-  "robots": {
-    "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "customScripts": {
+    "headStart": "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-KQFNSWJM\"></script>\n<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());<\/script>\n<meta name=\"google-site-verification\" content=\"p1fXQA4jMOddhmHGFN0FMUswYA3SypNP-4T8tApgLUI\" />",
+    "bodyStart": "<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-KQFNSWJM\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>"
   }
 }
