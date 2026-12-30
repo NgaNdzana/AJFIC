@@ -26,6 +26,26 @@ body {
   --dark: #111827;
   --mid: #4B5563;
   --muted: #9CA3AF;
+
+  /* Couleurs d'icônes (utilisées par src/icons.tsx) */
+  --icon-primary: #0D3B5E;
+  --icon-accent: #E8705A;
+  --icon-muted: #4B5563;
+  --icon-subtle: #9CA3AF;
+}
+
+/* Mode sombre : synchronisé avec darkMode via data-theme sur <html> */
+[data-theme='dark'] {
+  --icon-primary: #5DADE2;
+  --icon-accent: #E8705A;
+  --icon-muted: #9CA3AF;
+  --icon-subtle: rgba(255, 255, 255, 0.45);
+}
+
+/* Alignement des icônes inline avec le texte */
+.ajfic-icon {
+  vertical-align: -0.125em;
+  flex-shrink: 0;
 }
 
 /* Scrollbar */

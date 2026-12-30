@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect, type CSSProperties } from 'react'
 import ajficLogo from '@/imports/ajfic-logo.png'
 import { initAjficDynamic } from '@/dynamic'
+import { Icon, type IconName } from '@/icons'
 
 // Hook pour l'effet parallax et l'apparition des éléments
 function useScrollAnimation() {
@@ -38,24 +39,13 @@ const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? '/api'
 import img1 from '@/assets/images/img_001.jpeg'
 import img2 from '@/assets/images/img_002.jpeg'
 import img3 from '@/assets/images/img_003.jpeg'
-import img4 from '@/assets/images/img_004.jpeg'
-import img5 from '@/assets/images/img_005.jpeg'
-import img6 from '@/assets/images/img_006.jpeg'
-import img7 from '@/assets/images/img_007.jpeg'
-import img8 from '@/assets/images/img_008.jpeg'
-import img9 from '@/assets/images/img_009.jpeg'
 import img10 from '@/assets/images/img_010.jpeg'
-import img11 from '@/assets/images/img_011.jpeg'
-import img12 from '@/assets/images/img_012.jpeg'
-import img13 from '@/assets/images/img_013.jpeg'
-import img14 from '@/assets/images/img_014.jpeg'
-import img15 from '@/assets/images/img_015.jpeg'
-import img16 from '@/assets/images/img_016.jpeg'
-import img17 from '@/assets/images/img_017.jpeg'
-import img18 from '@/assets/images/img_018.jpeg'
-import img19 from '@/assets/images/img_019.jpeg'
-import img20 from '@/assets/images/img_020.jpeg'
 import img21 from '@/assets/images/UIS.jpeg'
+import scienceImg from '@/assets/images/science.jfif'
+import new1 from '@/assets/images/new/new1.jpeg'
+import new2 from '@/assets/images/new/new2.jpeg'
+import new9 from '@/assets/images/new/new9.jpeg'
+import new18 from '@/assets/images/new/new18.jpeg'
 import team1 from '@/assets/images/team/ajfic1.PNG'
 import team2 from '@/assets/images/team/ajfic2.PNG'
 import team3 from '@/assets/images/team/ajfic3.PNG'
@@ -70,29 +60,10 @@ import user from '@/assets/images/team/user.jfif'
 import team11 from '@/assets/images/team/ajfic11.jpeg'
 import team12 from '@/assets/images/team/ajfic12.jpeg'
 
-const GALLERY_IMAGES = [
-  { src: img1, alt: 'Galerie AJFIC 1' },
-  { src: img2, alt: 'Galerie AJFIC 2' },
-  { src: img3, alt: 'Galerie AJFIC 3' },
-  { src: img4, alt: 'Galerie AJFIC 4' },
-  { src: img5, alt: 'Galerie AJFIC 5' },
-  { src: img6, alt: 'Galerie AJFIC 6' },
-  { src: img7, alt: 'Galerie AJFIC 7' },
-  { src: img8, alt: 'Galerie AJFIC 8' },
-  { src: img9, alt: 'Galerie AJFIC 9' },
-  { src: img10, alt: 'Galerie AJFIC 10' },
-  { src: img11, alt: 'Galerie AJFIC 11' },
-  { src: img12, alt: 'Galerie AJFIC 12' },
-  { src: img13, alt: 'Galerie AJFIC 13' },
-  { src: img14, alt: 'Galerie AJFIC 14' },
-  { src: img15, alt: 'Galerie AJFIC 15' },
-  { src: img16, alt: 'Galerie AJFIC 16' },
-  { src: img17, alt: 'Galerie AJFIC 17' },
-  { src: img18, alt: 'Galerie AJFIC 18' },
-  { src: img19, alt: 'Galerie AJFIC 19' },
-  { src: img20, alt: 'Galerie AJFIC 20' },
-  { src: img21, alt: 'Galerie AJFIC 21' },
-]
+// Galerie : toutes les images du dossier assets/images/new
+const GALLERY_IMAGES = (Object.values(
+  import.meta.glob('@/assets/images/new/*.jpeg', { eager: true, import: 'default' })
+) as string[]).map((src, i) => ({ src, alt: `Moment AJFIC ${i + 1}` }))
 
 // Fonction pour mélanger un tableau (algorithme Fisher-Yates)
 function shuffleArray<T>(array: T[]): T[] {
@@ -149,7 +120,7 @@ function NavBar({ page, setPage, darkMode, setDarkMode }: { page: Page; setPage:
             className="ml-2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             aria-label="Toggle dark mode"
           >
-            {darkMode ? '☀️' : '🌙'}
+            <Icon name={darkMode ? 'sun' : 'moon'} size={18} tone="white" />
           </button>
         </nav>
 
@@ -159,7 +130,7 @@ function NavBar({ page, setPage, darkMode, setDarkMode }: { page: Page; setPage:
             className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
             aria-label="Toggle dark mode"
           >
-            {darkMode ? '☀️' : '🌙'}
+            <Icon name={darkMode ? 'sun' : 'moon'} size={18} tone="white" />
           </button>
           <button
             className="flex flex-col gap-1.5 p-2"
@@ -208,13 +179,14 @@ function Footer({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode: b
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 mt-6">
             {[
-              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a' },
-              { label: 'Facebook', href: 'https://www.facebook.com/share/18vfB5r5bb/' },
-              { label: 'Instagram', href: 'https://www.instagram.com/associationjuristesfiscalistes' },
-              { label: 'TikTok', href: 'https://www.tiktok.com/@association_jjefdc' },
+              { label: 'LinkedIn', icon: 'linkedin' as IconName, href: 'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a' },
+              { label: 'Facebook', icon: 'facebook' as IconName, href: 'https://www.facebook.com/share/18vfB5r5bb/' },
+              { label: 'Instagram', icon: 'instagram' as IconName, href: 'https://www.instagram.com/associationjuristesfiscalistes' },
+              { label: 'TikTok', icon: 'tiktok' as IconName, href: 'https://www.tiktok.com/@association_jjefdc' },
             ].map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                className="text-xs text-[#E8705A] hover:text-[#f08878] transition-colors font-semibold tracking-wide">
+                className="inline-flex items-center gap-1.5 text-xs text-[#E8705A] hover:text-[#f08878] transition-colors font-semibold tracking-wide">
+                <Icon name={s.icon} size={14} tone="accent" />
                 {s.label}
               </a>
             ))}
@@ -246,7 +218,7 @@ function Footer({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode: b
                 contact@ajfic.org
               </a>
             </li>
-            <li>+237 69750 3177/177/65009386</li>
+            <li>+237 697 50 31 77</li>
           </ul>
         </div>
       </div>
@@ -332,9 +304,6 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-slide-in-left max-w-3xl">
-            <span className="inline-block text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-6 border border-[#E8705A]/40 px-3 py-1.5 rounded-full">
-              AJFIC
-            </span>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.12] mb-6">
               L'Union sacrée d'une{' '}
               <em className="text-[#E8705A] not-italic">jeunesse ambitieuse</em>{' '}
@@ -343,20 +312,6 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
             <p className="text-white/65 text-lg leading-relaxed mb-10 max-w-lg">
               L'AJFIC fédère les jeunes juristes et les jeunes professionnelles du droit des affaires et de la fiscalité autour des enjeux juridiques et fiscaux contemporains.
             </p>
-            <div className="flex flex-wrap gap-4 mb-16 lg:mb-0">
-              <button
-                onClick={() => go('adhesion')}
-                className="px-7 py-3.5 bg-[#E8705A] hover:bg-[#C85A45] text-white font-semibold rounded-full transition-colors duration-150 text-sm active:scale-95"
-              >
-                Rejoindre l'AJFIC
-              </button>
-              <button
-                onClick={() => go('about')}
-                className="px-7 py-3.5 border border-white/30 hover:border-white/60 text-white font-medium rounded-full transition-colors duration-150 text-sm active:scale-95"
-              >
-                Découvrir notre mission →
-              </button>
-            </div>
           </div>
 
           {/* Logo oscillant en avant plan */}
@@ -414,12 +369,12 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
           </p>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: '🎓', title: 'Formation continue', desc: 'Ateliers, séminaires et conférences pour enrichir vos connaissances juridiques et fiscales.' },
-              { icon: '🤝', title: 'Réseau professionnel', desc: 'Connectez-vous avec des juristes, fiscalistes et experts du Cameroun et de la CEMAC.' },
-              { icon: '📈', title: 'Opportunités de carrière', desc: 'Accès privilégié aux offres d\'emploi, stages et partenariats avec des entreprises et cabinets.' },
+              { icon: 'graduation' as IconName, title: 'Formation continue', desc: 'Ateliers, séminaires et conférences pour enrichir vos connaissances juridiques et fiscales.' },
+              { icon: 'handshake' as IconName, title: 'Réseau professionnel', desc: 'Connectez-vous avec des juristes, fiscalistes et experts du Cameroun et de la CEMAC.' },
+              { icon: 'trendingUp' as IconName, title: 'Opportunités de carrière', desc: 'Accès privilégié aux offres d\'emploi, stages et partenariats avec des entreprises et cabinets.' },
             ].map((benefit, index) => (
               <div key={index} data-reveal style={{ '--delay': `${index * 0.1}s` } as CSSProperties} className={`tilt rounded-2xl p-6 hover:shadow-lg transition-shadow ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
-                <div className="text-3xl mb-4">{benefit.icon}</div>
+                <Icon name={benefit.icon} size={30} tone="accent" className="mb-4" />
                 <h3 className={`font-semibold mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>{benefit.title}</h3>
                 <p className="text-sm text-[#6B7280] leading-relaxed">{benefit.desc}</p>
               </div>
@@ -445,28 +400,28 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
             {[
               {
                 number: '01',
-                icon: '🔬',
+                icon: 'microscope' as IconName,
                 title: 'Recherche',
                 description: 'Produire et diffuser des connaissances en droit des affaires et fiscalité pour contribuer à l\'excellence académique et professionnelle.',
                 details: ['Publications scientifiques', 'Analyses juridiques', 'Études de cas']
               },
               {
                 number: '02',
-                icon: '📚',
+                icon: 'book' as IconName,
                 title: 'Formation',
                 description: 'Promotion des jeunes juristes et jeunes fiscalistes à travers des programmes de formation adaptés aux réalités du marché.',
                 details: ['Ateliers pratiques', 'Séminaires thématiques', 'Mentorat personnalisé']
               },
               {
                 number: '03',
-                icon: '💼',
+                icon: 'briefcase' as IconName,
                 title: 'Préparation professionnelle',
                 description: 'Préparer les jeunes étudiants au monde professionnel en intensifiant les aptitudes des jeunes professionnels.',
                 details: ['Simulation d\'entretiens', 'Rédaction de CV', 'Techniques de présentation']
               },
               {
                 number: '04',
-                icon: '🌐',
+                icon: 'globe' as IconName,
                 title: 'Réseau solide',
                 description: 'Bâtir un lien durable entre les professionnels, les entreprises, les organisations internationales expérimentées et les jeunes juristes et fiscalistes.',
                 details: ['Événements networking', 'Partenariats stratégiques', 'Plateforme digitale']
@@ -476,7 +431,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
                 <div className="flex items-start gap-6">
                   <div className="shrink-0">
                     <div className="text-4xl font-display font-bold text-[#E8705A]/30">{pillar.number}</div>
-                    <div className="text-3xl mt-2">{pillar.icon}</div>
+                    <Icon name={pillar.icon} size={30} tone="accent" className="mt-2" />
                   </div>
                   <div className="flex-1">
                     <h3 className={`font-display text-2xl font-bold mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>{pillar.title}</h3>
@@ -513,7 +468,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
             <div className={`rounded-2xl p-8 ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 bg-[#E8705A]/20 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl">⚖️</span>
+                  <Icon name="scale" size={24} tone="accent" />
                 </div>
                 <h3 className={`font-display text-2xl font-bold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Droit des affaires</h3>
               </div>
@@ -536,7 +491,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
             <div className={`rounded-2xl p-8 ${darkMode ? 'bg-[#16213e]' : 'bg-[#F7F4EF]'}`}>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 bg-[#E8705A]/20 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl">📊</span>
+                  <Icon name="chart" size={24} tone="accent" />
                 </div>
                 <h3 className={`font-display text-2xl font-bold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Fiscalité</h3>
               </div>
@@ -577,37 +532,37 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
               {
                 title: 'Séminaires sur la loi de finance',
                 type: 'Formation',
-                icon: '📜',
+                icon: 'scroll' as IconName,
                 description: 'Analyse approfondie des nouvelles dispositions de la loi de finance et leurs impacts.'
               },
               {
                 title: 'Conférences droits des affaires/fiscalités',
                 type: 'Conférence',
-                icon: '🎤',
+                icon: 'mic' as IconName,
                 description: 'Échanges avec des experts sur les enjeux contemporains du droit des affaires.'
               },
               {
                 title: 'Ateliers de rédaction des actes juridiques et d\'articles scientifiques',
                 type: 'Atelier',
-                icon: '✍️',
+                icon: 'pen' as IconName,
                 description: 'Formation pratique à la rédaction professionnelle et académique.'
               },
               {
                 title: 'Séminaire de formation en prise de parole en public',
                 type: 'Formation',
-                icon: '🎯',
+                icon: 'target' as IconName,
                 description: 'Développez vos compétences en communication et présentation.'
               },
               {
                 title: 'Les journées AJFIC',
                 type: 'Événement',
-                icon: '🎉',
+                icon: 'party' as IconName,
                 description: 'Nos journées portes ouvertes pour découvrir l\'association et ses activités.'
               },
             ].map((event, index) => (
               <div key={index} className={`backdrop-blur-sm border rounded-2xl p-6 hover:bg-white/15 transition-colors ${darkMode ? 'bg-white/10 border-white/20' : 'bg-white/10 border-white/20'}`}>
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-2xl">{event.icon}</span>
+                  <Icon name={event.icon} size={24} tone="accent" />
                   <span className="text-xs font-semibold tracking-wide uppercase text-[#E8705A] bg-[#E8705A]/20 px-2 py-1 rounded-full">
                     {event.type}
                   </span>
@@ -621,55 +576,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
       </section>
 
       {/* Testimonials Section */}
-      <section ref={section5Ref} className={`parallax-section ${darkMode ? 'bg-[#16213e] py-24 px-6' : 'bg-[#F7F4EF] py-24 px-6'} ${section5Visible ? 'visible' : ''}`}>
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-4 block">Témoignages</span>
-            <h2 data-split className={`font-display text-4xl md:text-5xl font-bold mb-6 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>
-              Ce que disent nos membres
-            </h2>
-            <p className="text-[#6B7280] text-lg max-w-3xl mx-auto">
-              Découvrez les expériences de nos membres et partenaires.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Marie Claire N.',
-                role: 'Étudiante en Master Droit des Affaires',
-                text: 'L\'AJFIC m\'a permis de développer mes compétences en fiscalité et de rencontrer des professionnels du secteur. Les ateliers pratiques sont excellents.',
-                avatar: 'MC'
-              },
-              {
-                name: 'Jean-Paul M.',
-                role: 'Juriste d\'entreprise',
-                text: 'Grâce au réseau de l\'AJFIC, j\'ai pu accéder à des opportunités de carrière que je n\'aurais jamais eu autrement. Une communauté précieuse.',
-                avatar: 'JP'
-              },
-              {
-                name: 'Sophie E.',
-                role: 'Fiscaliste stagiaire',
-                text: 'Les formations de l\'AJFIC sont d\'une qualité exceptionnelle. J\'ai particulièrement apprécié le séminaire sur la loi de finance.',
-                avatar: 'SE'
-              },
-            ].map((testimonial, index) => (
-              <div key={index} data-reveal style={{ '--delay': `${index * 0.1}s` } as CSSProperties} className={`tilt rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center">
-                    <span className="font-display font-bold text-[#E8705A]">{testimonial.avatar}</span>
-                  </div>
-                  <div>
-                    <div className={`font-semibold ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>{testimonial.name}</div>
-                    <div className="text-xs text-[#9CA3AF]">{testimonial.role}</div>
-                  </div>
-                </div>
-                <p className="text-[#4B5563] leading-relaxed italic">"{testimonial.text}"</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Supprimé pour l'instant */}
 
       {/* History Section — Storytelling Steps */}
       <section ref={section6Ref} className={`parallax-section ${darkMode ? 'bg-[#1a1a2e] py-24 px-6' : 'bg-white py-24 px-6'} ${section6Visible ? 'visible' : ''}`}>
@@ -694,28 +601,28 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
                 step: '01',
                 title: 'Les Tax and Legal Days',
                 desc: "Tout a commencé à l'Université Catholique d'Afrique Centrale, à l'occasion de la 4ᵉ édition des Tax and Legal Days, un événement organisé par des étudiants passionnés de droit des affaires et de fiscalité.",
-                img: img1,
+                img: new1,
                 year: '2025',
               },
               {
                 step: '02',
                 title: "L'étincelle",
                 desc: "Ce qui devait rester un simple projet étudiant a fini par allumer quelque chose de plus grand. Les participants sont repartis enrichis, transformés par ce qu'ils avaient appris et partagé pendant ces journées.",
-                img: img2,
+                img: new2,
                 year: '',
               },
               {
                 step: '03',
                 title: 'La conviction',
                 desc: "Pourquoi laisser cette flamme s'éteindre ? Les étudiants se sont dit qu'il fallait la maintenir non seulement pour les étudiants, mais aussi pour tous ceux qui aspirent à s'enrichir dans le domaine du droit des affaires et de la fiscalité.",
-                img: img3,
+                img: new18,
                 year: '',
               },
               {
                 step: '04',
                 title: 'La naissance de l\'AJFIC',
                 desc: "C'est de cette conviction qu'est née, en 2026, l'Association des Jeunes Juristes Fiscalistes du Cameroun (AJFIC), héritière directe de l'esprit des Tax and Legal Days.",
-                img: img4,
+                img: img1,
                 year: '2026',
               },
             ].map((item, index) => (
@@ -767,18 +674,25 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
       <section ref={section7Ref} className={`parallax-section relative py-24 px-6 ${section7Visible ? 'visible' : ''} ${darkMode ? 'bg-[#0f3460]' : 'bg-[#0D3B5E]'}`}>
         {/* Background image */}
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-[0.07]"
-          style={{ backgroundImage: `url(${img1})` }}
+          className="absolute inset-0 bg-cover bg-center opacity-[0.08]"
+          style={{ backgroundImage: `url(${new9})` }}
         />
         <div className={`absolute inset-0 ${darkMode ? 'bg-[#0f3460]/90' : 'bg-[#0D3B5E]/85'}`} />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <div className="relative inline-flex mb-8">
+            <div className="w-20 h-20 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+              <Icon name="eye" size={36} tone="accent" />
+            </div>
+            <Icon name="sparkles" size={22} tone="white" className="absolute -top-1 -right-4 opacity-80" />
+            <Icon name="telescope" size={22} tone="white" className="absolute -bottom-1 -left-4 opacity-80" />
+          </div>
           <span className="text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-4 block">Notre Vision</span>
-          <h2 data-split className="font-display text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
-            "Une jeunesse consciente du rôle qu'elle a à jouer dans le développement des droits des affaires et de la fiscalité."
+          <h2 data-split className="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            Une vision en cours de définition
           </h2>
-          <p className="text-white/80 text-lg leading-relaxed">
-            Nous aspirons à former une génération de juristes et fiscalistes compétents, engagés et visionnaires, prêts à contribuer activement au développement économique et juridique du Cameroun et de l'Afrique centrale.
+          <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
+            Cette section sera mise à jour sous peu avec les orientations stratégiques et les ambitions de l'AJFIC pour l'avenir de la communauté juridique et fiscale du Cameroun.
           </p>
         </div>
       </section>
@@ -796,7 +710,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
             onClick={() => go('sponsoring')}
             className="px-8 py-4 bg-white text-[#E8705A] font-bold rounded-full hover:bg-[#F7F4EF] transition-colors text-sm tracking-wide"
           >
-            Découvrir les packages de sponsoring →
+            Découvrir les packages de sponsoring <Icon name="arrowRight" size={14} tone="white" />
           </button>
         </div>
       </section>
@@ -862,7 +776,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
               onClick={() => go('platform')}
               className={`hidden sm:block text-sm font-semibold border-b border-[#E8705A] pb-0.5 hover:text-[#E8705A] transition-colors ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}
             >
-              Voir tout →
+              Voir tout <Icon name="arrowRight" size={14} tone="inherit" />
             </button>
           </div>
 
@@ -937,7 +851,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
               onClick={() => setShuffledImages(shuffleArray(GALLERY_IMAGES))}
               className={`inline-flex items-center gap-2 font-semibold text-sm border-b-2 border-[#E8705A] pb-0.5 hover:text-[#E8705A] transition-colors ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}
             >
-              <span>🔄</span> Rafraîchir la galerie
+              <Icon name="refresh" size={16} /> Rafraîchir la galerie
             </button>
           </div>
         </div>
@@ -964,7 +878,7 @@ function HomePage({ setPage, darkMode }: { setPage: (p: Page) => void; darkMode:
               onClick={() => go('platform')}
               className={`inline-flex items-center gap-2 font-semibold text-sm border-b-2 border-[#E8705A] pb-0.5 hover:text-[#E8705A] transition-colors ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}
             >
-              Accéder à la plateforme IUS PRIV →
+              Accéder à la plateforme IUS PRIV <Icon name="arrowRight" size={14} tone="inherit" />
             </button>
           </div>
 
@@ -1108,13 +1022,13 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { icon: '⚖️', title: 'Excellence Juridique', desc: 'Formation de haut niveau et mise à jour des connaissances juridiques et fiscales.' },
-              { icon: '🤝', title: 'Réseau Professionnel', desc: 'Un réseau solide de juristes, fiscalistes et avocats à travers tout le Cameroun.' },
-              { icon: '📚', title: 'Partage du Savoir', desc: 'Publications, guides pratiques et analyses accessibles à tous les membres.' },
-              { icon: '🌍', title: 'Rayonnement CEMAC', desc: 'Une présence active dans l\'espace juridique de l\'Afrique centrale.' },
+              { icon: 'scale' as IconName, title: 'Excellence Juridique', desc: 'Formation de haut niveau et mise à jour des connaissances juridiques et fiscales.' },
+              { icon: 'handshake' as IconName, title: 'Réseau Professionnel', desc: 'Un réseau solide de juristes, fiscalistes et avocats à travers tout le Cameroun.' },
+              { icon: 'book' as IconName, title: 'Partage du Savoir', desc: 'Publications, guides pratiques et analyses accessibles à tous les membres.' },
+              { icon: 'globe' as IconName, title: 'Rayonnement CEMAC', desc: 'Une présence active dans l\'espace juridique de l\'Afrique centrale.' },
             ].map(v => (
               <div key={v.title} className={`rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
-                <div className="text-2xl mb-3">{v.icon}</div>
+                <Icon name={v.icon} size={24} tone="accent" className="mb-3" />
                 <h3 className={`font-semibold mb-2 text-sm ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>{v.title}</h3>
                 <p className="text-xs text-[#6B7280] leading-relaxed">{v.desc}</p>
               </div>
@@ -1135,21 +1049,21 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
               {
                 title: 'Commission Formation et Recherche',
                 desc: 'Placée sous la responsabilité du Vice-Président chargé des affaires académiques. Elle gère les formations, ateliers et activités de recherche.',
-                icon: '🎓'
+                icon: 'graduation' as IconName
               },
               {
                 title: 'Commission Partenariats et Insertion',
                 desc: 'Sous la responsabilité du Vice-Président chargé des partenariats. Elle développe les relations avec les institutions et favorise l\'insertion professionnelle.',
-                icon: '🤝'
+                icon: 'handshake' as IconName
               },
               {
                 title: 'Commission Communication et Événements',
                 desc: 'Dirigée par le Responsable de la communication. Elle gère la communication numérique et l\'organisation des événements.',
-                icon: '📢'
+                icon: 'megaphone' as IconName
               }
             ].map((commission, index) => (
               <div key={index} className={`rounded-2xl p-8 transition-colors duration-300 group ${darkMode ? 'bg-[#16213e] hover:bg-[#0f3460]' : 'bg-[#F7F4EF] hover:bg-[#0D3B5E]'}`}>
-                <div className="text-4xl mb-4">{commission.icon}</div>
+                <Icon name={commission.icon} size={36} tone="accent" className="mb-4" />
                 <h3 className={`font-display font-bold text-xl mb-3 transition-colors ${darkMode ? 'text-[#5DADE2] group-hover:text-white' : 'text-[#0D3B5E] group-hover:text-white'}`}>
                   {commission.title}
                 </h3>
@@ -1283,7 +1197,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
                   <p className="text-sm text-[#6B7280]">Vice-Président chargé des affaires académiques et de la recherche</p>
                 </div>
                 <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="font-display font-bold text-[#E8705A] text-lg">📚</span>
+                  <Icon name="book" size={20} tone="accent" />
                 </div>
               </div>
             </div>
@@ -1292,7 +1206,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
             <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EDE9E2]">
               <div className="p-6 animate-slide-in-left" style={{ animationDelay: '0.1s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/15 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-lg">🎓</span>
+                  <Icon name="graduation" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Direction chargée de la formation et des ateliers</h4>
                 <ul className="space-y-2 text-sm text-[#6B7280]">
@@ -1303,7 +1217,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
 
               <div className="p-6 animate-slide-in-left" style={{ animationDelay: '0.2s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/15 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-lg">📖</span>
+                  <Icon name="book" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Direction chargée des études et publications</h4>
                 <ul className="space-y-2 text-sm text-[#6B7280]">
@@ -1314,7 +1228,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
 
               <div className="p-6 animate-slide-in-left" style={{ animationDelay: '0.3s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/15 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-lg">📝</span>
+                  <Icon name="fileText" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Chargés d'études assistant</h4>
                 <ul className="space-y-2 text-sm text-[#6B7280]">
@@ -1348,7 +1262,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
                   <p className="text-sm text-[#6B7280]">Vice-Présidente chargée des partenariats et du réseau</p>
                 </div>
                 <div className="w-12 h-12 bg-[#E8705A]/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="font-display font-bold text-[#E8705A] text-lg">🤝</span>
+                  <Icon name="handshake" size={20} tone="accent" />
                 </div>
               </div>
             </div>
@@ -1357,7 +1271,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
             <div className="grid sm:grid-cols-2 gap-6 p-6">
               <div className="rounded-xl p-5 animate-slide-in-left bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.1s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
-                  <span className="text-lg">🌍</span>
+                  <Icon name="globe" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé des partenariats et de la coopération</h4>
                 <p className="text-sm text-[#6B7280]">Me METANG DUENANG Josemaria</p>
@@ -1365,7 +1279,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
 
               <div className="rounded-xl p-5 animate-slide-in-right bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.2s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
-                  <span className="text-lg">💼</span>
+                  <Icon name="briefcase" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé de l'insertion professionnelle et du Mentorat</h4>
                 <p className="text-sm text-[#6B7280]">ANDOMO ANDOMO Dominique Michèle-elie</p>
@@ -1373,7 +1287,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
 
               <div className="rounded-xl p-5 animate-slide-in-left bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.3s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
-                  <span className="text-lg">👥</span>
+                  <Icon name="users" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Directeur chargé du réseau des membres anciens et membres d'honneur</h4>
                 <p className="text-sm text-[#6B7280]">Me Larissa JOGO</p>
@@ -1381,7 +1295,7 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
 
               <div className="rounded-xl p-5 animate-slide-in-right bg-[#E8705A]/5 border border-[#E8705A]/10" style={{ animationDelay: '0.4s' }}>
                 <div className="w-10 h-10 bg-[#E8705A]/20 rounded-lg flex items-center justify-center mb-3">
-                  <span className="text-lg">📋</span>
+                  <Icon name="clipboard" size={18} tone="accent" />
                 </div>
                 <h4 className={`font-semibold text-sm mb-2 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Assistant à la prospection et au suivi administratif</h4>
                 <p className="text-sm text-[#6B7280]">Brenda FONDJO</p>
@@ -1414,49 +1328,6 @@ function AboutPage({ darkMode }: { darkMode: boolean }) {
 
 // ── Platform / Publication scientifique Page ─────────────────────────────────
 
-const ARTICLES = [
-  {
-    date: '5 sept. 2025',
-    category: 'Fiscalité',
-    title: 'La retenue à la source sur les revenus des prestataires étrangers au Cameroun',
-    excerpt: 'Analyse approfondie des obligations fiscales applicables aux entreprises étrangères intervenant sans établissement stable au Cameroun.',
-    author: 'Dr. Mbarga Sophie',
-    readTime: '8 min',
-    img: 'https://images.unsplash.com/photo-1774898988393-5c752e4d55e9?w=800&h=500&fit=crop&auto=format',
-    featured: true,
-  },
-  {
-    date: '28 août 2025',
-    category: 'Droit OHADA',
-    title: "Réforme de l'Acte Uniforme OHADA sur les sociétés commerciales",
-    excerpt: 'Les principales innovations introduites par la révision de l\'AUDSCG et leurs impacts pratiques pour les entreprises camerounaises.',
-    author: 'Me. Njoya Arouna',
-    readTime: '6 min',
-    img: 'https://images.unsplash.com/photo-1653566031535-bcf33e1c2893?w=600&h=400&fit=crop&auto=format',
-    featured: false,
-  },
-  {
-    date: '20 août 2025',
-    category: 'Droit Social',
-    title: 'Le contentieux du travail au Cameroun : procédures et délais',
-    excerpt: 'Guide pratique sur les voies de recours disponibles devant les juridictions sociales camerounaises.',
-    author: 'M. Tchouaffe Brice',
-    readTime: '5 min',
-    img: 'https://images.unsplash.com/photo-1573167101669-476636b96cea?w=600&h=400&fit=crop&auto=format',
-    featured: false,
-  },
-  {
-    date: '12 août 2025',
-    category: 'TVA',
-    title: 'Régime TVA des opérations immobilières au Cameroun en 2025',
-    excerpt: 'Revue des règles d\'assujettissement à la TVA pour les opérations de promotion, de vente et de location immobilière.',
-    author: 'M. Nkeng Patrick',
-    readTime: '7 min',
-    img: 'https://images.unsplash.com/photo-1573164574511-73c773193279?w=600&h=400&fit=crop&auto=format',
-    featured: false,
-  },
-]
-
 const RESOURCES = [
   { title: 'Guide TVA Cameroun 2025', type: 'PDF', size: '2.4 Mo', category: 'Fiscalité' },
   { title: 'Code Général des Impôts annoté', type: 'PDF', size: '5.1 Mo', category: 'Législation' },
@@ -1466,15 +1337,18 @@ const RESOURCES = [
 
 function PublicationPage({ darkMode }: { darkMode: boolean }) {
   const [activeTab, setActiveTab] = useState<'articles' | 'resources'>('articles')
-  const featured = ARTICLES.find(a => a.featured)!
-  const others = ARTICLES.filter(a => !a.featured)
   const [section1Ref, section1Visible] = useScrollAnimation()
   const [section2Ref, section2Visible] = useScrollAnimation()
 
   return (
     <main>
-      <section className={`py-20 px-6 ${darkMode ? 'bg-[#0f3460]' : 'bg-[#0D3B5E]'}`}>
-        <div className="max-w-4xl mx-auto text-center">
+      <section className={`relative py-20 px-6 overflow-hidden ${darkMode ? 'bg-[#0f3460]' : 'bg-[#0D3B5E]'}`}>
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15"
+          style={{ backgroundImage: `url(${scienceImg})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#082A45]/90 via-[#0D3B5E]/70 to-[#0D3B5E]/50" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <span className="text-[#E8705A] text-xs font-semibold tracking-[0.2em] uppercase mb-4 block">Publication</span>
           <h1 className="font-display text-5xl font-bold text-white mb-4">Publication scientifique</h1>
           <p className="text-white/60 text-lg">
@@ -1501,49 +1375,24 @@ function PublicationPage({ darkMode }: { darkMode: boolean }) {
 
       {activeTab === 'articles' && (
         <section ref={section1Ref} className={`parallax-section ${darkMode ? 'bg-[#16213e] py-14 px-6' : 'bg-[#F7F4EF] py-14 px-6'} ${section1Visible ? 'visible' : ''}`}>
-          <div className="max-w-7xl mx-auto">
-            {/* Featured article */}
-            <div className={`mb-12 rounded-3xl overflow-hidden shadow-sm grid lg:grid-cols-2 ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
-              <div className="overflow-hidden h-64 lg:h-auto">
-                <img src={featured.img} alt={featured.title} className="w-full h-full object-cover" />
-              </div>
-              <div className="p-10 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-[10px] font-bold tracking-widest uppercase text-[#E8705A] bg-[#E8705A]/10 px-2.5 py-1 rounded-full">
-                    {featured.category}
-                  </span>
-                  <span className="text-xs text-[#9CA3AF]">Article à la une</span>
+          <div className="max-w-3xl mx-auto">
+            <div className={`group rounded-3xl p-12 sm:p-16 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
+              <div className="relative inline-flex mb-8">
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 ${darkMode ? 'bg-[#0f3460]' : 'bg-[#EBF2F8]'}`}>
+                  <Icon name="notebookPen" size={36} tone="accent" className="transition-transform duration-300 group-hover:-rotate-12" />
                 </div>
-                <h2 className={`font-display text-3xl font-bold leading-tight mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>
-                  {featured.title}
-                </h2>
-                <p className="text-[#6B7280] text-sm leading-relaxed mb-6">{featured.excerpt}</p>
-                <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
-                  <span>Par {featured.author}</span>
-                  <span>{featured.readTime} de lecture · {featured.date}</span>
-                </div>
+                <Icon name="hourglass" size={22} tone="muted" className="absolute -top-1 -right-4 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                <Icon name="scroll" size={22} tone="muted" className="absolute -bottom-1 -left-4 transition-all duration-300 group-hover:-rotate-12 group-hover:scale-110" />
               </div>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {others.map(a => (
-                <article key={a.title} className={`rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group cursor-pointer ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
-                  <div className="overflow-hidden h-44">
-                    <img src={a.img} alt={a.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-[10px] font-bold tracking-wide uppercase text-[#E8705A]">{a.category}</span>
-                      <span className="text-[10px] text-[#9CA3AF]">{a.readTime}</span>
-                    </div>
-                    <h3 className={`font-display font-bold text-base leading-snug mb-2 group-hover:text-[#E8705A] transition-colors ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>
-                      {a.title}
-                    </h3>
-                    <p className="text-xs text-[#6B7280] leading-relaxed mb-4">{a.excerpt}</p>
-                    <div className="text-xs text-[#9CA3AF]">Par {a.author} · {a.date}</div>
-                  </div>
-                </article>
-              ))}
+              <span className="inline-block text-[10px] font-bold tracking-widest uppercase text-[#E8705A] bg-[#E8705A]/10 px-3 py-1.5 rounded-full mb-5">
+                Bientôt disponible
+              </span>
+              <h2 className={`font-display text-3xl font-bold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>
+                Nos analyses sont en cours de rédaction
+              </h2>
+              <p className="text-[#6B7280] leading-relaxed max-w-md mx-auto">
+                L'équipe éditoriale de l'AJFIC prépare une série d'articles et d'analyses juridiques et fiscales de référence. Revenez bientôt pour découvrir nos premières publications.
+              </p>
             </div>
           </div>
         </section>
@@ -1648,9 +1497,7 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
       <main className={`min-h-screen flex items-center justify-center px-6 py-24 ${darkMode ? 'bg-[#1a1a2e]' : 'bg-[#F7F4EF]'}`}>
         <div className="max-w-md w-full text-center">
           <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8 ${darkMode ? 'bg-[#0f3460]' : 'bg-[#0D3B5E]'}`}>
-            <svg className="w-10 h-10 text-[#E8705A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+            <Icon name="check" size={40} tone="accent" />
           </div>
           <h2 className={`font-display text-4xl font-bold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Demande reçue !</h2>
           <p className="text-[#6B7280] leading-relaxed mb-3">
@@ -1746,7 +1593,7 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                   done ? 'bg-[#E8705A] text-white' : active ? (darkMode ? 'bg-[#0f3460] text-white' : 'bg-[#0D3B5E] text-white') : 'bg-[#EDE9E2] text-[#9CA3AF]'
                 }`}>
-                  {done ? '✓' : n}
+                  {done ? <Icon name="check" size={14} tone="white" /> : n}
                 </div>
                 <span className={`hidden sm:block text-xs font-medium ${active ? (darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]') : done ? 'text-[#E8705A]' : 'text-[#9CA3AF]'}`}>
                   {s}
@@ -1811,7 +1658,7 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
               disabled={!form.nom || !form.prenom || !form.email}
               className={`mt-8 w-full py-3.5 text-white font-semibold rounded-xl text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${darkMode ? 'bg-[#0f3460] hover:bg-[#1a4a6e]' : 'bg-[#0D3B5E] hover:bg-[#082A45]'}`}
             >
-              Continuer →
+              Continuer <Icon name="arrowRight" size={14} tone="white" />
             </button>
           </div>
         )}
@@ -1823,12 +1670,12 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
             <p className="text-sm text-[#6B7280] mb-8">Sélectionnez le profil qui correspond à votre situation actuelle.</p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                { id: 'etudiant', label: 'Étudiant(e) en Droit', icon: '🎓', desc: 'Licence, Master, Doctorat en cours' },
-                { id: 'juriste', label: 'Juriste', icon: '⚖️', desc: 'Juriste d\'entreprise ou en cabinet' },
-                { id: 'fiscaliste', label: 'Fiscaliste', icon: '📊', desc: 'Expert fiscal, conseiller fiscal' },
-                { id: 'avocat', label: 'Avocat stagiaire', icon: '🏛️', desc: 'Inscrit au stage du Barreau' },
-                { id: 'expert', label: 'Expert-Comptable', icon: '🧮', desc: 'Membre de l\'ONECCA ou en formation' },
-                { id: 'autre', label: 'Autre profil', icon: '💼', desc: 'Notaire, magistrat, fonctionnaire...' },
+                { id: 'etudiant', label: 'Étudiant(e) en Droit', icon: 'graduation', desc: 'Licence, Master, Doctorat en cours' },
+                { id: 'juriste', label: 'Juriste', icon: 'scale', desc: 'Juriste d\'entreprise ou en cabinet' },
+                { id: 'fiscaliste', label: 'Fiscaliste', icon: 'chart', desc: 'Expert fiscal, conseiller fiscal' },
+                { id: 'avocat', label: 'Avocat stagiaire', icon: 'landmark', desc: 'Inscrit au stage du Barreau' },
+                { id: 'expert', label: 'Expert-Comptable', icon: 'calculator', desc: 'Membre de l\'ONECCA ou en formation' },
+                { id: 'autre', label: 'Autre profil', icon: 'briefcase', desc: 'Notaire, magistrat, fonctionnaire...' },
               ].map(p => (
                 <button
                   key={p.id}
@@ -1839,7 +1686,7 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
                       : 'border-[#E5E7EB] hover:border-[#0D3B5E]/40'
                   }`}
                 >
-                  <div className="text-2xl mb-2">{p.icon}</div>
+                  <Icon name={p.icon as IconName} size={24} tone="accent" className="mb-2" />
                   <div className={`font-semibold text-sm mb-1 ${form.profil === p.id ? (darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]') : 'text-[#111827]'}`}>{p.label}</div>
                   <div className="text-xs text-[#9CA3AF]">{p.desc}</div>
                 </button>
@@ -1847,14 +1694,14 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
             </div>
             <div className="flex gap-4 mt-8">
               <button onClick={() => setStep(1)} className="flex-1 py-3.5 border border-[#E5E7EB] text-[#6B7280] font-medium rounded-xl text-sm hover:bg-[#F7F4EF] transition-colors">
-                ← Retour
+                <Icon name="arrowLeft" size={14} tone="inherit" /> Retour
               </button>
               <button
                 onClick={() => setStep(3)}
                 disabled={!form.profil}
                 className={`flex-1 py-3.5 text-white font-semibold rounded-xl text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${darkMode ? 'bg-[#0f3460] hover:bg-[#1a4a6e]' : 'bg-[#0D3B5E] hover:bg-[#082A45]'}`}
               >
-                Continuer →
+                Continuer <Icon name="arrowRight" size={14} tone="white" />
               </button>
             </div>
           </div>
@@ -1890,7 +1737,7 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
                     >
                       {!f ? (
                         <>
-                          <div className="text-2xl mb-2">📎</div>
+                          <Icon name="paperclip" size={24} tone="accent" className="mx-auto mb-2" />
                           <p className="text-sm text-[#6B7280] mb-1">Glissez-déposez votre fichier ici</p>
                           <p className="text-xs text-[#9CA3AF] mb-3">{field.hint}</p>
                           <label className={`cursor-pointer inline-block px-4 py-2 text-white text-xs font-semibold rounded-full transition-colors ${darkMode ? 'bg-[#0f3460] hover:bg-[#1a4a6e]' : 'bg-[#0D3B5E] hover:bg-[#082A45]'}`}>
@@ -1912,9 +1759,9 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
                             </div>
                             <button
                               onClick={() => setFiles(fls => ({ ...fls, [field.key]: null }))}
-                              className="text-[#9CA3AF] hover:text-[#E8705A] transition-colors text-lg leading-none"
+                              className="text-[#9CA3AF] hover:text-[#E8705A] transition-colors"
                             >
-                              ×
+                              <Icon name="x" size={16} tone="inherit" />
                             </button>
                           </div>
                           <div className="w-full bg-[#EDE9E2] rounded-full h-1.5">
@@ -1924,7 +1771,9 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
                             />
                           </div>
                           {f.progress === 100 && (
-                            <div className="mt-2 text-xs text-[#059669] font-medium">✓ Téléversement réussi</div>
+                            <div className="mt-2 text-xs text-[#059669] font-medium flex items-center gap-1">
+                              <Icon name="check" size={14} tone="success" /> Téléversement réussi
+                            </div>
                           )}
                         </div>
                       )}
@@ -1936,14 +1785,14 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
 
             <div className="flex gap-4 mt-8">
               <button onClick={() => setStep(2)} className="flex-1 py-3.5 border border-[#E5E7EB] text-[#6B7280] font-medium rounded-xl text-sm hover:bg-[#F7F4EF] transition-colors">
-                ← Retour
+                <Icon name="arrowLeft" size={14} tone="inherit" /> Retour
               </button>
               <button
                 onClick={() => setStep(4)}
                 disabled={!files.identity || !files.cv || !files.proof}
                 className={`flex-1 py-3.5 text-white font-semibold rounded-xl text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${darkMode ? 'bg-[#0f3460] hover:bg-[#1a4a6e]' : 'bg-[#0D3B5E] hover:bg-[#082A45]'}`}
               >
-                Continuer →
+                Continuer <Icon name="arrowRight" size={14} tone="white" />
               </button>
             </div>
           </div>
@@ -2023,14 +1872,14 @@ function AdhesionPage({ darkMode }: { darkMode: boolean }) {
 
             <div className="flex gap-4 mt-8">
               <button onClick={() => setStep(3)} className="flex-1 py-3.5 border border-[#E5E7EB] text-[#6B7280] font-medium rounded-xl text-sm hover:bg-[#F7F4EF] transition-colors">
-                ← Retour
+                <Icon name="arrowLeft" size={14} tone="inherit" /> Retour
               </button>
               <button
                 onClick={submitAdhesion}
                 disabled={!paymentMethod || !phonePayment || submitting}
                 className="flex-1 py-3.5 bg-[#E8705A] text-white font-semibold rounded-xl text-sm hover:bg-[#C85A45] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                {submitting ? 'Envoi en cours…' : "Valider l'adhésion ✓"}
+                {submitting ? 'Envoi en cours…' : <>Valider l'adhésion <Icon name="check" size={14} tone="white" /></>}
               </button>
             </div>
             {submitError && (
@@ -2104,17 +1953,17 @@ const PACKS: Pack[] = [
 
 const ADVANTAGES = [
   {
-    icon: 'campaign',
+    icon: 'megaphone' as IconName,
     title: 'Couverture publicitaire',
     desc: 'Affiches, flyers, roll-up, réseaux sociaux et supports officiels.',
   },
   {
-    icon: 'verified',
+    icon: 'badgeCheck' as IconName,
     title: 'Image valorisante',
     desc: "Soutien à la jeunesse et aux activités scientifiques & éducatives de l'UCAC.",
   },
   {
-    icon: 'handshake',
+    icon: 'handshake' as IconName,
     title: 'Réseau & notoriété',
     desc: "Visibilité auprès d'un public juridique, fiscal et institutionnel.",
   },
@@ -2146,7 +1995,7 @@ function SponsoringPage({ darkMode }: { darkMode: boolean }) {
       <section className={`relative py-20 px-6 overflow-hidden ${darkMode ? 'bg-[#0f3460]' : 'bg-[#0D3B5E]'}`}>
         <div
           className="absolute inset-0 bg-cover bg-center opacity-15"
-          style={{ backgroundImage: `url(${img1})` }}
+          style={{ backgroundImage: `url(${img10})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#082A45]/90 via-[#0D3B5E]/70 to-[#0D3B5E]/50" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
@@ -2174,9 +2023,7 @@ function SponsoringPage({ darkMode }: { darkMode: boolean }) {
             {ADVANTAGES.map((advantage, index) => (
               <div key={index} data-reveal style={{ '--delay': `${index * 0.1}s` } as CSSProperties} className={`tilt rounded-2xl p-8 hover:shadow-lg transition-shadow ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
                 <div className="w-14 h-14 bg-[#E8705A]/20 rounded-xl flex items-center justify-center mb-5">
-                  <span className="text-2xl">
-                    {advantage.icon === 'campaign' ? '📢' : advantage.icon === 'verified' ? '✅' : '🤝'}
-                  </span>
+                  <Icon name={advantage.icon} size={28} tone="accent" />
                 </div>
                 <h3 className={`font-display text-xl font-bold mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>{advantage.title}</h3>
                 <p className="text-sm text-[#6B7280] leading-relaxed">{advantage.desc}</p>
@@ -2236,13 +2083,9 @@ function SponsoringPage({ darkMode }: { darkMode: boolean }) {
                         perk.ok ? 'bg-[#E8705A]' : 'bg-gray-300'
                       }`}>
                         {perk.ok ? (
-                          <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
+                          <Icon name="check" size={12} tone="white" />
                         ) : (
-                          <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                          </svg>
+                          <Icon name="x" size={12} tone="white" />
                         )}
                       </div>
                       <span className={`text-sm ${pack.highlight ? 'text-white/80' : perk.ok ? 'text-[#374151]' : 'text-[#9CA3AF]'}`}>
@@ -2264,7 +2107,7 @@ function SponsoringPage({ darkMode }: { darkMode: boolean }) {
                   {devisState[pack.name] === 'sending'
                     ? 'Envoi…'
                     : devisState[pack.name] === 'sent'
-                    ? 'Demande envoyée ✓'
+                    ? 'Demande envoyée'
                     : devisState[pack.name] === 'error'
                     ? 'Erreur — réessayer'
                     : 'Demander un devis'}
@@ -2290,18 +2133,14 @@ function SponsoringPage({ darkMode }: { darkMode: boolean }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] text-white font-bold rounded-full hover:bg-[#128C7E] transition-colors text-sm tracking-wide active:scale-95"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-              </svg>
+              <Icon name="whatsapp" size={20} tone="white" />
               Contacter via WhatsApp
             </a>
             <a
               href="mailto:contact@ajfic.org?subject=Demande de partenariat personnalisé"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#E8705A] text-white font-bold rounded-full hover:bg-[#C85A45] transition-colors text-sm tracking-wide active:scale-95"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
+              <Icon name="mail" size={20} tone="white" />
               Contacter par Email
             </a>
           </div>
@@ -2359,16 +2198,15 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
               <h3 className={`font-display text-xl font-bold mb-5 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Coordonnées</h3>
               <div className="space-y-5">
                 {[
-                  { icon: '📍', label: 'Siège social', value: 'Yaoundé, Cameroun' },
-                  { icon: '✉️', label: 'Email général', value: 'contact@ajfic.org' },
-                  { icon: '🎓', label: 'Secrétariat Général', value: 'secretariat@ajfic.org' },
-                  { icon: '📞', label: 'Téléphone', value: '+237 69750 3177/177/65009386' },
-                  { icon: '💬', label: 'WhatsApp officiel', value: '+237 69750 3177' },
-                  { icon: '🎵', label: 'TikTok', value: '@association_jjefdc' },
-                  { icon: '📸', label: 'Instagram', value: '@associationjuristesfiscalistes' },
+                  { icon: 'mapPin' as IconName, label: 'Siège social', value: 'Yaoundé, Cameroun' },
+                  { icon: 'mail' as IconName, label: 'Email général', value: 'contact@ajfic.org' },
+                  { icon: 'phone' as IconName, label: 'Téléphone', value: '+237 69750 3177/177/65009386' },
+                  { icon: 'message' as IconName, label: 'WhatsApp officiel', value: '+237 69750 3177' },
+                  { icon: 'music' as IconName, label: 'TikTok', value: '@association_jjefdc' },
+                  { icon: 'camera' as IconName, label: 'Instagram', value: '@associationjuristesfiscalistes' },
                 ].map(c => (
                   <div key={c.label} className="flex gap-4">
-                    <span className="text-xl shrink-0 mt-0.5">{c.icon}</span>
+                    <Icon name={c.icon} size={20} tone="accent" className="mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-[#9CA3AF] tracking-wide uppercase mb-1">{c.label}</div>
                       <div className="text-sm text-[#374151] whitespace-pre-line">{c.value}</div>
@@ -2382,20 +2220,21 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
               <h3 className={`font-display text-xl font-bold mb-4 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Réseaux sociaux</h3>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { name: 'LinkedIn', color: '#0A66C2', href: 'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a' },
-                  { name: 'Facebook', color: '#1877F2', href: 'https://www.facebook.com/share/18vfB5r5bb/' },
-                  { name: 'Instagram', color: '#E1306C', href: 'https://www.instagram.com/associationjuristesfiscalistes' },
-                  { name: 'TikTok', color: '#000000', href: 'https://www.tiktok.com/@association_jjefdc' },
-                  { name: 'WhatsApp', color: '#25D366', href: 'https://wa.me/237697503177' },
+                  { name: 'LinkedIn', icon: 'linkedin' as IconName, color: '#0A66C2', href: 'https://www.linkedin.com/in/association-des-jeunes-juristes-et-fiscalistes-du-cameroun-51752b44a' },
+                  { name: 'Facebook', icon: 'facebook' as IconName, color: '#1877F2', href: 'https://www.facebook.com/share/18vfB5r5bb/' },
+                  { name: 'Instagram', icon: 'instagram' as IconName, color: '#E1306C', href: 'https://www.instagram.com/associationjuristesfiscalistes' },
+                  { name: 'TikTok', icon: 'tiktok' as IconName, color: '#000000', href: 'https://www.tiktok.com/@association_jjefdc' },
+                  { name: 'WhatsApp', icon: 'whatsapp' as IconName, color: '#25D366', href: 'https://wa.me/237697503177' },
                 ].map(s => (
                   <a
                     key={s.name}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-full text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-semibold hover:opacity-90 transition-opacity"
                     style={{ backgroundColor: s.color }}
                   >
+                    <Icon name={s.icon} size={14} tone="white" />
                     {s.name}
                   </a>
                 ))}
@@ -2411,7 +2250,7 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
                 href="#"
                 className={`inline-flex items-center gap-2 font-semibold text-sm border-b-2 border-[#E8705A] pb-0.5 hover:text-[#E8705A] transition-colors ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}
               >
-                Accéder à la plateforme →
+                Accéder à la plateforme <Icon name="arrowRight" size={14} tone="inherit" />
               </a>
             </div>
 
@@ -2430,7 +2269,7 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
           <div className="lg:col-span-3">
             {sent ? (
               <div className={`rounded-2xl p-10 text-center shadow-sm ${darkMode ? 'bg-[#1a1a2e]' : 'bg-white'}`}>
-                <div className="text-4xl mb-4">✉️</div>
+                <Icon name="mail" size={36} tone="accent" className="mx-auto mb-4" />
                 <h3 className={`font-display text-2xl font-bold mb-3 ${darkMode ? 'text-[#5DADE2]' : 'text-[#0D3B5E]'}`}>Message envoyé !</h3>
                 <p className="text-[#6B7280] text-sm mb-6">Nous vous répondrons dans les plus brefs délais, conformément à nos procédures internes.</p>
                 <button
@@ -2495,7 +2334,7 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
                   disabled={!cform.nom || !cform.email || !cform.message || sending}
                   className="w-full py-3.5 bg-[#E8705A] text-white font-semibold rounded-xl text-sm hover:bg-[#C85A45] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  {sending ? 'Envoi en cours…' : 'Envoyer le message →'}
+                  {sending ? 'Envoi en cours…' : <>Envoyer le message <Icon name="arrowRight" size={14} tone="white" /></>}
                 </button>
                 {sendError && (
                   <p className="text-red-500 text-sm mt-3 text-center">{sendError}</p>
@@ -2514,6 +2353,11 @@ function ContactPage({ darkMode }: { darkMode: boolean }) {
 export default function App() {
   const [page, setPage] = useState<Page>('home')
   const [darkMode, setDarkMode] = useState(false)
+
+  // Synchronise le thème avec les variables CSS des icônes
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
+  }, [darkMode])
 
   // Réinitialise les effets dynamiques à chaque changement de page
   useEffect(() => {
