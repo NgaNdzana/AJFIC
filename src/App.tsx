@@ -92,6 +92,7 @@ function NavBar({ page, setPage, darkMode, setDarkMode }: { page: Page; setPage:
 
   return (
     <header className={`site-header sticky top-0 z-50 shadow-xl ${darkMode ? 'bg-[#1a1a2e]' : 'bg-[#0D3B5E]'}`}>
+      <meta name="google-site-verification" content="p1fXQA4jMOddhmHGFN0FMUswYA3SypNP-4T8tApgLUI" />
       <div className="max-w-7xl mx-auto px-6 h-[68px] flex items-center justify-between">
         <button onClick={() => go('home')} className="flex items-center gap-3 shrink-0">
           <img src={ajficLogo} alt="AJFIC" className="h-10 w-auto" />
